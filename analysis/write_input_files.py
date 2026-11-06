@@ -883,3 +883,19 @@ if(problem == -17):
                                                             0.01, 0.02, 0.03, 0.04, 0.04, 0.046, 0.066, 0.072, x_grid=None, y_grid=None, z_grid=None)
     
     write_metal_data(N_x, N_y, N_z, x_grid, y_grid, z_grid, waveguide_metal, [center_y, center_z, b, thickness_wg, R_out, z1], "example17")
+
+
+if(problem == 18):
+    N_x = 1; N_y = 256; N_z = 384
+    a = 0.08636; b = 0.04318; thickness_wg = 0.02; R_in = 0.0135; R_out = 0.015
+    L_x = a; L_y = 0.16; L_z = 0.140
+    center_y = 0.056; center_z = L_z/2 - 0.02
+
+    x_grid, _, y_grid, _, z_grid, _, is_non_uniform = generate_grid(N_x, N_y, N_z, L_x, L_y, L_z, -1, 4, -1,
+                                                            0.01, 0.02, 0.03, 0.04, 0.04, 0.046, 0.066, 0.072, x_grid=None, y_grid=None, z_grid=None)
+
+    center_x = 0
+    write_elec_dens_data(N_x, N_y, N_z, x_grid, y_grid, z_grid,   mod_gaussian_profile,   [6.25e18, center_x, center_y, center_z, 0.002, 0.002, 0.01, 3], "2D_YZ_3D_CFD")
+    write_permittivity_data(N_x, N_y, N_z, x_grid, y_grid, z_grid, quartz_tube, [4.5, R_in, R_out, center_y], "2D_YZ_3D_CFD")
+    write_metal_data(N_x, N_y, N_z, x_grid, y_grid, z_grid, waveguide_metal, [center_y, center_z, b, thickness_wg, R_out, 1e6], "2D_YZ_3D_CFD")
+    write_excitation_data(N_x, N_y, N_z, x_grid, y_grid, z_grid,  excitation_TE10_z,[7,21000, b, center_z],"2D_YZ_3D_CFD")
