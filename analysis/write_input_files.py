@@ -214,6 +214,17 @@ def square_waveguide_excitation_3D_BC(x, y, z, parameters):
 
     return [complex(0, 0), complex(0, 0), complex(-alpha*np.sin(np.pi*(x+x_0)/a), 0)]
 
+def square_waveguide_excitation_rotated(x, y, z, parameters):
+    alpha = parameters[1]
+    a = parameters[2]
+    center_z = parameters[3]
+        
+    if (y > 1e-6): return None
+
+    if z < (center_z - a/2) or z > (center_z + a/2): return [complex(0, 0), complex(0, 0), complex(0, 0) ]
+
+    return [complex(-alpha*np.cos(np.pi*(z-center_z)/a), 0), complex(0, 0), complex(0, 0)]
+
 
 def diagonal_interface(x, y, z, i, j, k, points, values, param):
     epsilon_r = param[0]
@@ -346,6 +357,20 @@ def real_waveguide(x, y, z, i, j, k, points, param):
     #if(radius > R_outer and ((abs(z - (center_z - b/2)) < 1e-3)  or (abs(z - (center_z + b/2)) < 1e-3))):
 
     if(radius > R_outer and (z < (center_z - b/2)  or z > (center_z + b/2) )):
+        points.append((int(i), int(j), int(k)))
+
+def real_waveguide_rotated(x, y, z, i, j, k, points, param):
+    center_x = param[0]
+    center_y = param[1]
+    center_z = param[2]
+    R_outer = param[3]
+    a = param[4]
+    t_wg = param[5]
+
+    radius = np.sqrt((x-center_x)*(x-center_x) + (y-center_y)*(y-center_y))
+    radius_z = np.abs(z - center_z)
+
+    if(radius > R_outer and (radius_z > a/2 and radius_z < (a/2 + t_wg))):
         points.append((int(i), int(j), int(k)))
 
 def reflector(x, y, z, i, j, k, points, param):
@@ -899,3 +924,35 @@ if(problem == 18):
     write_permittivity_data(N_x, N_y, N_z, x_grid, y_grid, z_grid, quartz_tube, [4.5, R_in, R_out, center_y], "2D_YZ_3D_CFD")
     write_metal_data(N_x, N_y, N_z, x_grid, y_grid, z_grid, waveguide_metal, [center_y, center_z, b, thickness_wg, R_out, 1e6], "2D_YZ_3D_CFD")
     write_excitation_data(N_x, N_y, N_z, x_grid, y_grid, z_grid,  excitation_TE10_z,[7,21000, b, center_z],"2D_YZ_3D_CFD")
+
+
+if(problem == 19):
+    N_x = 64; N_y = 64; N_z = 128
+    a = 0.08636; b = 0.04318; thickness_wg = 0.02; R_in = 0.013; R_out = 0.015
+    L_x = 0.08636; L_y = 0.120; L_z = 0.120
+    center_x = L_x/2; center_y = 0.056; center_z = L_z/2 - 0.01
+
+    x_grid, _, y_grid, _, z_grid, _, is_non_uniform = generate_grid(N_x, N_y, N_z, L_x, L_y, L_z, 8, 8, -1,
+                                                            0.02318, 0.03318, 0.05318, 0.06318, 0.036, 0.046, 0.066, 0.076, x_grid=None, y_grid=None, z_grid=None)
+
+    write_elec_dens_data(N_x, N_y, N_z, x_grid, y_grid, z_grid,   mod_gaussian_profile,   [2e19, center_x, center_y, center_z, 0.004, 0.004, 0.01, 3], "3D_CFD")
+    
+    write_permittivity_data(N_x, N_y, N_z, x_grid, y_grid, z_grid, ring_interface_3D,      [4.5, R_in, R_out, center_x, center_y, 0], "3D_CFD")
+    write_metal_data(N_x, N_y, N_z, x_grid, y_grid, z_grid, waveguide_metal, [center_y, center_z, b, thickness_wg, R_out, 1], "3D_CFD")
+    write_excitation_data(N_x, N_y, N_z, x_grid, y_grid, z_grid,  square_waveguide_excitation_3D_BC,[7,21000, a, 0, L_z/2, b],"3D_CFD")
+
+
+if(problem == 20):
+    N_x = 64; N_y = 64; N_z = 128
+    a = 0.08636; b = 0.04318; thickness_wg = 0.02; R_in = 0.013; R_out = 0.015
+    L_x = b; L_y = 0.120; L_z = 0.140
+    center_x = L_x/2; center_y = 0.056; center_z = 0.07
+
+    x_grid, _, y_grid, _, z_grid, _, is_non_uniform = generate_grid(N_x, N_y, N_z, L_x, L_y, L_z, 8, 8, -1,
+                                                            0.00500, 0.00859, 0.03459, 0.03800, 0.034, 0.043, 0.069, 0.078, x_grid=None, y_grid=None, z_grid=None)
+
+    write_elec_dens_data(N_x, N_y, N_z, x_grid, y_grid, z_grid,   mod_gaussian_profile,   [2e19, center_x, center_y, center_z, 0.004, 0.004, 0.01, 3], "3D_CFD_RW")
+    
+    write_permittivity_data(N_x, N_y, N_z, x_grid, y_grid, z_grid, ring_interface_3D,      [4.5, R_in, R_out, center_x, center_y, 0], "3D_CFD_RW")
+    write_metal_data(N_x, N_y, N_z, x_grid, y_grid, z_grid, real_waveguide_rotated, [center_x,center_y, center_z, R_out, a, thickness_wg], "3D_CFD_RW")
+    write_excitation_data(N_x, N_y, N_z, x_grid, y_grid, z_grid,  square_waveguide_excitation_rotated,[7,21000, a, center_z],"3D_CFD_RW")

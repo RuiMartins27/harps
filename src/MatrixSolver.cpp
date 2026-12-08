@@ -2,6 +2,7 @@
 
 #include <iostream>
 #include <fstream>
+#include <filesystem>
 
 void MatrixSolver::setupGMRESSolver(Mat& systemMatrix, size_t size, PetscReal tolerance, PetscInt maxIterations, std::string preconditioner) {
     KSPCreate(PETSC_COMM_WORLD, &ksp);
@@ -56,10 +57,17 @@ void MatrixSolver::setupDirectLUSolver(Mat& systemMatrix, size_t size) {
 
         // Using MUMPS
         PCFactorSetMatSolverType(pc, MATSOLVERMUMPS);
-        PetscOptionsSetValue(NULL, "-mat_mumps_icntl_14", "100");
+        PetscOptionsSetValue(NULL, "-mat_mumps_icntl_14", "32");
         PetscOptionsSetValue(NULL, "-mat_mumps_icntl_7", "5"); 
         PetscOptionsSetValue(NULL, "-mat_mumps_icntl_28", "2");
         PetscOptionsSetValue(NULL, "-mat_mumps_icntl_29", "2");
+
+        // Out of core memory usage
+        const char* ooc_dir = "/home/P70094444/tmp/mumps_ooc"; // must be a real disk
+        std::error_code ec;
+        std::filesystem::create_directories(ooc_dir, ec); // every rank, so every node
+        setenv("MUMPS_OOC_TMPDIR", ooc_dir, 1);           // <cstdlib>
+        PetscOptionsSetValue(NULL, "-mat_mumps_icntl_22", "1");
 
         // Might decrease precision
         PetscOptionsSetValue(NULL, "-mat_mumps_icntl_35", "1"); 
