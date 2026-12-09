@@ -31,8 +31,8 @@ Start(HARPS)
     RealPermittivityLocations =   input/3D_CFD_RW_permittivity_points.dat   # Indice of points with different real Permitivity
     RealPermittivityValues    =   input/3D_CFD_RW_permittivity_values.dat   # Different values of real Permitivity
     
-    ElectronDensityLocations  =   input/3D_CFD_RW_elec_dens_points.dat      # Indice of points with different electron density
-    ElectronDensityValues     =   input/3D_CFD_RW_elec_dens_values.dat      # Different values of electron density
+    #ElectronDensityLocations  =   input/3D_CFD_RW_elec_dens_points.dat      # Indice of points with different electron density
+    #ElectronDensityValues     =   input/3D_CFD_RW_elec_dens_values.dat      # Different values of electron density
   End(PhysicalParameters)
 
   Start(Solver)

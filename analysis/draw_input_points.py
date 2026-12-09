@@ -28,7 +28,7 @@ def plot_3d_points(points, output_filename="output_plot.png"):
 
     ax.set_xlim(0, 64)
     ax.set_ylim(0, 64)
-    ax.set_zlim(0, 192)
+    ax.set_zlim(0, 128)
     
     # Save the plot to the specified file
     plt.savefig(output_filename)
@@ -38,7 +38,7 @@ if __name__ == "__main__":
     #filename = "input/example16_excitation_points.dat"
     #filename = "input/example16_metal_points.dat"
     #filename = "input/example16_permittivity_points.dat"
-    filename = "input/example16_elec_dens_points.dat"
+    filename = "input/3D_CFD_metal_points.dat"
     points = read_points_from_file(filename)
     
     # Call the function with a desired output filename

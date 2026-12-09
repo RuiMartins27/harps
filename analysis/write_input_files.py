@@ -938,7 +938,7 @@ if(problem == 19):
     write_elec_dens_data(N_x, N_y, N_z, x_grid, y_grid, z_grid,   mod_gaussian_profile,   [2e19, center_x, center_y, center_z, 0.004, 0.004, 0.01, 3], "3D_CFD")
     
     write_permittivity_data(N_x, N_y, N_z, x_grid, y_grid, z_grid, ring_interface_3D,      [4.5, R_in, R_out, center_x, center_y, 0], "3D_CFD")
-    write_metal_data(N_x, N_y, N_z, x_grid, y_grid, z_grid, waveguide_metal, [center_y, center_z, b, thickness_wg, R_out, 1], "3D_CFD")
+    write_metal_data(N_x, N_y, N_z, x_grid, y_grid, z_grid, real_waveguide_rotated, [center_x,center_y, center_z, R_out, b, thickness_wg], "3D_CFD")
     write_excitation_data(N_x, N_y, N_z, x_grid, y_grid, z_grid,  square_waveguide_excitation_3D_BC,[7,21000, a, 0, L_z/2, b],"3D_CFD")
 
 

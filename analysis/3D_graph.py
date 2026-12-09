@@ -8,6 +8,7 @@ from mpl_toolkits.mplot3d import Axes3D
 #Defining center of glass tube
 flag_center_coordinates = False
 contour = False
+flag_plot_3d_scatter = False
 
 center_x = 0
 center_y = 0.046
@@ -281,7 +282,7 @@ def smart_plot(data, output_prefix, title, grid_x, grid_y, grid_z, color_map="in
     dims = np.count_nonzero(np.array(shape) > 1)
 
     if dims == 3:
-        #plot_3d_scatter(data, f"{output_prefix}_3d.png", title, grid_x, grid_y, grid_z)
+        if(flag_plot_3d_scatter): plot_3d_scatter(data, f"{output_prefix}_3d.png", title, grid_x, grid_y, grid_z)
         plot_3d_slices(data, output_prefix, title, grid_x, grid_y, grid_z, axis=axis, color_map=color_map)
         #plot_3d_voxel(data, grid_x, grid_y, grid_z, f"{output_prefix}_voxel_3d.png", title)
     elif dims == 2:
